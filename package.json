@@ -1,0 +1,15 @@
+{
+  "name": "safari-ai-doh-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-learning DNS-over-HTTPS (DoH) Ad & Tracker Blocker for Safari (iOS/macOS) powered by Cloudflare Workers & Workers AI",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

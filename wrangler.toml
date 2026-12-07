@@ -1,0 +1,24 @@
+name = "safari-ai-doh-blocker"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[ai]
+binding = "AI"
+
+# قبل از دیپلوی، دستور زیر را بزنید و id خروجی را جایگزین کنید:
+# npx wrangler kv namespace create DNS_KV
+[[kv_namespaces]]
+binding = "DNS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+PROFILE_NAME = "AI AdBlocker DoH"
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
+UPSTREAM_DOH = "https://cloudflare-dns.com/dns-query"
+MAX_DAILY_AI_CALLS = "350"
+AI_BLOCK_CONFIDENCE = "0.80"
+
+# (الزامی) رمز مدیریت داشبورد — بدون آن، API مدیریت برای امنیت کاملاً غیرفعال است:
+# npx wrangler secret put ADMIN_TOKEN
+# (پیشنهادی) توکن مسیر DoH — وقتی ست شود، DNS فقط از /dns-query/<DOH_TOKEN> سرو می‌شود:
+# npx wrangler secret put DOH_TOKEN
